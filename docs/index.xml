@@ -10,8 +10,55 @@
 <link>https://jeffreyracine.github.io/blog/</link>
 <atom:link href="https://jeffreyracine.github.io/blog/index.xml" rel="self" type="application/rss+xml"/>
 <description></description>
-<generator>quarto-1.9.37</generator>
-<lastBuildDate>Mon, 11 May 2026 04:00:00 GMT</lastBuildDate>
+<generator>quarto-1.10.19</generator>
+<lastBuildDate>Sat, 28 Nov 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>Twenty years of np on CRAN: how np and npRmpi came to be</title>
+  <dc:creator>Jeffrey S. Racine</dc:creator>
+  <link>https://jeffreyracine.github.io/blog/posts/2026-11-28-twenty-years-of-np-on-cran/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>I still have the order form for <code>NPDEN</code> and <code>NPREG</code>. In 1993 you could order either program as a 32-bit DOS executable, or request the ANSI C source and compile it yourself. Payment was by US money order. There was one further detail to settle:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jeffreyracine.github.io/blog/posts/2026-11-28-twenty-years-of-np-on-cran/images/order-form.svg" class="img-fluid figure-img" alt="The form reads: If you wish to order the programs, let me know the media you require." width="620"></p>
+<figcaption>From the 1993 order form, typeset from the original plain text.</figcaption>
+</figure>
+</div>
+<p>I sent the DOS executable on a 3½-inch floppy disk (720 KB for double density, 1.44 MB for high density). I tucked the disk and a printed, bound manual into an 8½-by-11-inch manila envelope and sent the lot by surface mail. The 1995 <code>NPREG</code> manual ran to 25 pages. When I built the reference manual for the full <code>np</code> package this week, it came to 440.</p>
+<p>This November marks twenty years since Tristen Hayfield and I <a href="https://stat.ethz.ch/pipermail/r-packages/2006/000760.html">announced <code>np</code> on CRAN</a>. The <a href="https://cran.r-project.org/src/contrib/Archive/np/">archive</a> dates the first version, 0.12-1, to November 19, 2006; our announcement followed on November 24. That first release contained about 31,500 lines of R and C, compared with about 217,500 in the November 2026 CRAN release, not counting comments, blank lines, tests, or documentation. Some of that code predates the R package.</p>
+<section id="before-there-was-an-r-package" class="level2">
+<h2 class="anchored" data-anchor-id="before-there-was-an-r-package">Before there was an R package</h2>
+<p>I began writing Fortran and C code as a doctoral student at the University of Western Ontario. My <a href="https://hdl.handle.net/20.500.14721/21473">dissertation</a> used density estimation, and R did not yet exist. Later, while teaching at York University, I took courses in C, and during a visit to UC San Diego I took courses in C++ and parallel computing.</p>
+<p><code>NPREG</code>, the precursor to <code>npreg()</code>, estimated a regression function and its partial derivatives. <code>NPDEN</code>, the precursor to <code>npudens()</code>, estimated a multivariate density. Both selected bandwidths by cross-validation. On the source diskettes I still have, <code>NPREG</code> 2.2 ran to 2,241 lines of C and <code>NPDEN</code> 1.5 to 1,229. It was their <a href="https://jeffreyracine.github.io/gallery/www/legacy/np_faq_0.60-20.pdf#page=8">C library</a>, rather than the DOS executables, that became part of <code>np</code>.</p>
+<p>Bandwidth selection also gave me a reason to put the parallel computing to use. To assess a candidate bandwidth by leave-one-out cross-validation, one has to fit at each observation while leaving that observation out. Different processors can do that work for different observations. At the University of South Florida I used MPI to <a href="https://doi.org/10.1016/S0167-9473(01)00109-8">study this on a 24-node cluster</a>. I continued the work at Syracuse, where a <a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=0320284">National Science Foundation award</a> helped us acquire a Beowulf cluster.</p>
+</section>
+<section id="a-companion-to-a-book" class="level2">
+<h2 class="anchored" data-anchor-id="a-companion-to-a-book">A companion to a book</h2>
+<p>At Syracuse, Qi Li and I were writing <a href="https://assets.press.princeton.edu/chapters/p8355.pdf#page=4"><em>Nonparametric Econometrics: Theory and Practice</em></a>. I began working on an R package so that readers could use the methods we were describing. A wage regression is a simple example: age is numeric, occupation is not, and changing the numbers used to code occupations ought not to change the fit. In <code>np</code>, declaring occupation as a factor tells the estimator how to treat it. Cross-validation selects the smoothing parameters jointly, one for each variable. The reader need not write a new estimator for that combination of data.</p>
+<p>Tristen and I developed the package we released from McMaster. Support from NSERC and SSHRC, along with funds from my Senator William McMaster Chair in Econometrics, helped sustain the work. In her <a href="https://doi.org/10.1002/jae.1004">2008 review of <code>np</code></a>, Teresa Harrison noted a small convenience that I still value: once you have selected the bandwidths, the resulting R object remembers the kernel choices as well. You can hand it to the estimator without specifying either again.</p>
+</section>
+<section id="resurrecting-the-parallel-package" class="level2">
+<h2 class="anchored" data-anchor-id="resurrecting-the-parallel-package">Resurrecting the parallel package</h2>
+<p>In our <a href="https://www.jstatsoft.org/article/view/v027i05">2008 package paper</a>, Tristen and I offered an experimental parallel version on request. Tristen was largely responsible for bringing <code>npRmpi</code> to life, and we adopted essential code from Hao Yu’s <a href="https://CRAN.R-project.org/package=Rmpi"><code>Rmpi</code> package</a>. We <a href="https://stat.ethz.ch/pipermail/r-packages/2010/001148.html">announced <code>npRmpi</code> on CRAN in May 2010</a>.</p>
+<p>A <a href="https://doi.org/10.1002/jae.1221">2011 review by Anson Ho, Kim Huynh and David Jacho-Chávez</a> captures both the appeal and the inconvenience. In their density example, selecting a bandwidth for 2,500 observations with four R processes took about a quarter of the serial time on both Windows and Linux. Their serial and parallel scripts called the same bandwidth function, <code>npudensbw()</code>. In the parallel script, however, the reader also had to send the data and commands to the workers.</p>
+<p>CRAN archived <code>npRmpi</code> in 2015. The package <a href="https://dirk.eddelbuettel.com/cranberries/2026/02/16/#npRmpi_0.60-20">returned in February 2026</a>; the change to how one <em>uses</em> it came in May. In <a href="https://jeffreyracine.github.io/gallery/mpi_large_data.html">session mode</a> you start the workers once, then make the same fitting calls you would make in <code>np</code>. If you already have a serial analysis that does what you want, you needn’t rewrite it to tell each worker what to do.</p>
+<p>I <a href="../../posts/2026-05-11-mixed-degree-local-polynomials/index.html">wrote in May</a> about what the packages can fit now. If you would rather try an example, the <a href="https://jeffreyracine.github.io/gallery/">Gallery of Code</a> opens with the distribution of Italian regional GDP given year. The curve traced on the surface is the conditional median, estimated using the very same bandwidths. No order form required.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Research</category>
+  <category>Computing</category>
+  <guid>https://jeffreyracine.github.io/blog/posts/2026-11-28-twenty-years-of-np-on-cran/</guid>
+  <pubDate>Sat, 28 Nov 2026 05:00:00 GMT</pubDate>
+  <media:content url="https://jeffreyracine.github.io/blog/posts/2026-11-28-twenty-years-of-np-on-cran/images/order-form.svg" medium="image" type="image/svg+xml"/>
+</item>
 <item>
   <title>Mixed-degree local polynomials arrive in np (and npRmpi rises from the grave)</title>
   <dc:creator>Jeffrey S. Racine</dc:creator>

@@ -285,5 +285,40 @@
     "title": "Notes",
     "section": "Latest Notes",
     "text": "Latest Notes"
+  },
+  {
+    "objectID": "posts/2026-11-28-twenty-years-of-np-on-cran/index.html",
+    "href": "posts/2026-11-28-twenty-years-of-np-on-cran/index.html",
+    "title": "Twenty years of np on CRAN: how np and npRmpi came to be",
+    "section": "",
+    "text": "I still have the order form for NPDEN and NPREG. In 1993 you could order either program as a 32-bit DOS executable, or request the ANSI C source and compile it yourself. Payment was by US money order. There was one further detail to settle:\nI sent the DOS executable on a 3½-inch floppy disk (720 KB for double density, 1.44 MB for high density). I tucked the disk and a printed, bound manual into an 8½-by-11-inch manila envelope and sent the lot by surface mail. The 1995 NPREG manual ran to 25 pages. When I built the reference manual for the full np package this week, it came to 440.\nThis November marks twenty years since Tristen Hayfield and I announced np on CRAN. The archive dates the first version, 0.12-1, to November 19, 2006; our announcement followed on November 24. That first release contained about 31,500 lines of R and C, compared with about 217,500 in the November 2026 CRAN release, not counting comments, blank lines, tests, or documentation. Some of that code predates the R package."
+  },
+  {
+    "objectID": "posts/2026-11-28-twenty-years-of-np-on-cran/index.html#before-there-was-an-r-package",
+    "href": "posts/2026-11-28-twenty-years-of-np-on-cran/index.html#before-there-was-an-r-package",
+    "title": "Twenty years of np on CRAN: how np and npRmpi came to be",
+    "section": "Before there was an R package",
+    "text": "Before there was an R package\nI began writing Fortran and C code as a doctoral student at the University of Western Ontario. My dissertation used density estimation, and R did not yet exist. Later, while teaching at York University, I took courses in C, and during a visit to UC San Diego I took courses in C++ and parallel computing.\nNPREG, the precursor to npreg(), estimated a regression function and its partial derivatives. NPDEN, the precursor to npudens(), estimated a multivariate density. Both selected bandwidths by cross-validation. On the source diskettes I still have, NPREG 2.2 ran to 2,241 lines of C and NPDEN 1.5 to 1,229. It was their C library, rather than the DOS executables, that became part of np.\nBandwidth selection also gave me a reason to put the parallel computing to use. To assess a candidate bandwidth by leave-one-out cross-validation, one has to fit at each observation while leaving that observation out. Different processors can do that work for different observations. At the University of South Florida I used MPI to study this on a 24-node cluster. I continued the work at Syracuse, where a National Science Foundation award helped us acquire a Beowulf cluster."
+  },
+  {
+    "objectID": "posts/2026-11-28-twenty-years-of-np-on-cran/index.html#a-companion-to-a-book",
+    "href": "posts/2026-11-28-twenty-years-of-np-on-cran/index.html#a-companion-to-a-book",
+    "title": "Twenty years of np on CRAN: how np and npRmpi came to be",
+    "section": "A companion to a book",
+    "text": "A companion to a book\nAt Syracuse, Qi Li and I were writing Nonparametric Econometrics: Theory and Practice. I began working on an R package so that readers could use the methods we were describing. A wage regression is a simple example: age is numeric, occupation is not, and changing the numbers used to code occupations ought not to change the fit. In np, declaring occupation as a factor tells the estimator how to treat it. Cross-validation selects the smoothing parameters jointly, one for each variable. The reader need not write a new estimator for that combination of data.\nTristen and I developed the package we released from McMaster. Support from NSERC and SSHRC, along with funds from my Senator William McMaster Chair in Econometrics, helped sustain the work. In her 2008 review of np, Teresa Harrison noted a small convenience that I still value: once you have selected the bandwidths, the resulting R object remembers the kernel choices as well. You can hand it to the estimator without specifying either again."
+  },
+  {
+    "objectID": "posts/2026-11-28-twenty-years-of-np-on-cran/index.html#bringing-the-parallel-version-back",
+    "href": "posts/2026-11-28-twenty-years-of-np-on-cran/index.html#bringing-the-parallel-version-back",
+    "title": "Twenty years of np on CRAN: how np and npRmpi came to be",
+    "section": "Bringing the parallel version back",
+    "text": "Bringing the parallel version back\nIn our 2008 package paper, Tristen and I offered an experimental parallel version on request. Tristen was largely responsible for bringing npRmpi to life, and we adopted essential code from Hao Yu’s Rmpi package. We announced npRmpi on CRAN in May 2010.\nA 2011 review by Anson Ho, Kim Huynh and David Jacho-Chávez captures both the appeal and the inconvenience. In their density example, selecting a bandwidth for 2,500 observations with four R processes took about a quarter of the serial time on both Windows and Linux. Their serial and parallel scripts called the same bandwidth function, npudensbw(). In the parallel script, however, the reader also had to send the data and commands to the workers.\nCRAN archived npRmpi in 2015. The package returned in February 2026; the change to how one uses it came in May. In session mode you start the workers once, then make the same fitting calls you would make in np. If you already have a serial analysis that does what you want, you needn’t rewrite it to tell each worker what to do.\nI wrote in May about what the packages can fit now. If you would rather try an example, the Gallery of Code opens with the distribution of Italian regional GDP given year. The curve traced on the surface is the conditional median, estimated using the very same bandwidths. No order form required."
+  },
+  {
+    "objectID": "posts/2026-11-28-twenty-years-of-np-on-cran/index.html#resurrecting-the-parallel-package",
+    "href": "posts/2026-11-28-twenty-years-of-np-on-cran/index.html#resurrecting-the-parallel-package",
+    "title": "Twenty years of np on CRAN: how np and npRmpi came to be",
+    "section": "Resurrecting the parallel package",
+    "text": "Resurrecting the parallel package\nIn our 2008 package paper, Tristen and I offered an experimental parallel version on request. Tristen was largely responsible for bringing npRmpi to life, and we adopted essential code from Hao Yu’s Rmpi package. We announced npRmpi on CRAN in May 2010.\nA 2011 review by Anson Ho, Kim Huynh and David Jacho-Chávez captures both the appeal and the inconvenience. In their density example, selecting a bandwidth for 2,500 observations with four R processes took about a quarter of the serial time on both Windows and Linux. Their serial and parallel scripts called the same bandwidth function, npudensbw(). In the parallel script, however, the reader also had to send the data and commands to the workers.\nCRAN archived npRmpi in 2015. The package returned in February 2026; the change to how one uses it came in May. In session mode you start the workers once, then make the same fitting calls you would make in np. If you already have a serial analysis that does what you want, you needn’t rewrite it to tell each worker what to do.\nI wrote in May about what the packages can fit now. If you would rather try an example, the Gallery of Code opens with the distribution of Italian regional GDP given year. The curve traced on the surface is the conditional median, estimated using the very same bandwidths. No order form required."
   }
 ]
