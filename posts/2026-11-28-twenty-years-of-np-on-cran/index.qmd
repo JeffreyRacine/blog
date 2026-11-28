@@ -10,7 +10,13 @@ categories:
   - Computing
 ---
 
-I still have the order form for `NPDEN` and `NPREG`. In 1993 you could
+This November marks twenty years of `np` on CRAN. The [first release,
+0.12-1](https://cran.r-project.org/src/contrib/Archive/np/), appeared on
+November 19, 2006. Five days later, Tristen Hayfield and I [announced
+the package on the R-packages mailing list](https://stat.ethz.ch/pipermail/r-packages/2006/000760.html).
+
+I still have the order form for two of its predecessors, `NPDEN` and
+`NPREG`. In 1993 you could
 order either program as a 32-bit DOS executable, or request the ANSI C
 source and compile it yourself. Payment was by US money order. There
 was one further detail to settle:
@@ -22,15 +28,6 @@ density, 1.44 MB for high density). I tucked the disk and a printed,
 bound manual into an 8½-by-11-inch manila envelope and sent the lot by
 surface mail. The 1995 `NPREG` manual ran to 25 pages. When I built the
 reference manual for the full `np` package this week, it came to 440.
-
-This November marks twenty years since Tristen Hayfield and I
-[announced `np` on CRAN](https://stat.ethz.ch/pipermail/r-packages/2006/000760.html).
-The [archive](https://cran.r-project.org/src/contrib/Archive/np/) dates
-the first version, 0.12-1, to November 19, 2006; our announcement
-followed on November 24. That first release contained about 31,500 lines
-of R and C, compared with about 217,500 in the November 2026 CRAN
-release, not counting comments, blank lines, tests, or documentation.
-Some of that code predates the R package.
 
 ## Before there was an R package
 
@@ -46,6 +43,10 @@ a multivariate density. Both selected bandwidths by cross-validation.
 On the source diskettes I still have, `NPREG` 2.2 ran to 2,241 lines of
 C and `NPDEN` 1.5 to 1,229. It was their [C library](https://jeffreyracine.github.io/gallery/www/legacy/np_faq_0.60-20.pdf#page=8),
 rather than the DOS executables, that became part of `np`.
+
+By the time `np` reached CRAN in 2006, it contained about 31,500 lines
+of R and C. The November 2026 release contains about 217,500, not
+counting comments, blank lines, tests, or documentation in either figure.
 
 Bandwidth selection also gave me a reason to put the parallel computing
 to use. To assess a candidate bandwidth by leave-one-out
@@ -99,6 +100,10 @@ the change to how one *uses* it came in May. In [session mode](https://jeffreyra
 you start the workers once, then make the same fitting calls you would
 make in `np`. If you already have a serial analysis that does what you
 want, you needn't rewrite it to tell each worker what to do.
+
+As I write this on November 28, 2026, both packages are at version 0.80-3
+on CRAN. The November 24 release was the [60th for `np`](https://cran.r-project.org/src/contrib/Archive/np/)
+and the [25th for `npRmpi`](https://cran.r-project.org/src/contrib/Archive/npRmpi/).
 
 I [wrote in May](../2026-05-11-mixed-degree-local-polynomials/index.qmd)
 about what the packages can fit now. If you would rather try an example,
