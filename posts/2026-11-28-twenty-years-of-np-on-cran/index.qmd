@@ -48,11 +48,9 @@ By the time `np` reached CRAN in 2006, it contained about 31,500 lines
 of R and C. The November 2026 release contains about 217,500, not
 counting comments, blank lines, tests, or documentation in either figure.
 
-Bandwidth selection also gave me a reason to put the parallel computing
-to use. To assess a candidate bandwidth by leave-one-out
-cross-validation, one has to fit at each observation while leaving
-that observation out. Different processors can do that work for
-different observations. At the University of South Florida I used MPI
+Local fitting is computationally expensive, particularly when selecting
+bandwidths by cross-validation. Much of that work can be shared across
+processors. At the University of South Florida I used MPI
 to [study this on a 24-node cluster](https://doi.org/10.1016/S0167-9473(01)00109-8).
 I continued the work at Syracuse, where a [National Science Foundation
 award](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=0320284)
@@ -60,8 +58,9 @@ helped us acquire a Beowulf cluster.
 
 ## A companion to a book
 
-At Syracuse, Qi Li and I were writing [*Nonparametric Econometrics:
-Theory and Practice*](https://assets.press.princeton.edu/chapters/p8355.pdf#page=4).
+At Syracuse, I was writing [*Nonparametric Econometrics:
+Theory and Practice*](https://assets.press.princeton.edu/chapters/p8355.pdf#page=4)
+with Qi Li, who was at Texas A&M.
 I began working on an R package so that readers could use the methods
 we were describing. A wage regression is a simple example: age is
 numeric, occupation is not, and changing the numbers used to code
@@ -70,7 +69,7 @@ as a factor tells the estimator how to treat it. Cross-validation
 selects the smoothing parameters jointly, one for each variable.
 The reader need not write a new estimator for that combination of data.
 
-Tristen and I developed the package we released from McMaster. Support
+After I joined McMaster, Tristen and I developed the first CRAN release of `np`. Support
 from NSERC and SSHRC, along with funds from my Senator William McMaster
 Chair in Econometrics, helped sustain the work. In her [2008 review of
 `np`](https://doi.org/10.1002/jae.1004), Teresa Harrison noted a small
